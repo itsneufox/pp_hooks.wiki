@@ -32,7 +32,8 @@ Check these from top to bottom:
 2. Is the name right? `hook OnPlayerConect` gives no error, it just never runs
 3. Does another hook on the same callback return `HOOK_STOP` or 1? Then the ones after it don't run
 4. Is it a callback of an include, like `OnPlayerDamage` of weapon-config? Use [`hook function`](Function-hooks), and see [Other includes](Other-includes)
-5. Does a word in the name match a [short name](Options#short-names)? It may have been replaced
+5. Do you use weapon-config, and is it `OnPlayerDeath`? Hook [`WC_OnPlayerDeath`](Function-hooks#onplayerdeath) instead
+6. Does a word in the name match a [short name](Options#short-names)? It may have been replaced
 
 ## My callback doesn't run anymore
 

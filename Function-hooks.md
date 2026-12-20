@@ -101,6 +101,19 @@ hook function ret OnPlayerDamage(&ret, &playerid, &Float:amount, &issuerid, &WEA
 }
 ```
 
+### OnPlayerDeath
+
+weapon-config fakes the death of a player, and then calls `WC_OnPlayerDeath` and not `OnPlayerDeath`. Hook that name:
+
+```pawn
+#include <pp_hooks>
+hook function WC_OnPlayerDeath(playerid, killerid, WEAPON:reason)
+{
+    SendDeathMessage(killerid, playerid, reason);
+    return HOOK_CONTINUE;
+}
+```
+
 ## Good to know
 
 * Hooks of the same kind run in the order they are included
